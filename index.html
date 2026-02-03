@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ממלכת המילים הנרדפות</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS - מנגנון השליחה המקורי והתקין -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("USa57nqXpe8fsDWtb"); 
+        })();
+        const SERVICE_ID = "service_wkr43mk";
+        const TEMPLATE_ID = "template_a8cn3jf";
+    </script>
+
+    <style>
+        :root {
+            /* פלטת צבעים "שמחה" חדשה - מנטה, סגול לילך, ורוד מסטיק */
+            --primary: #00b894;   /* ירוק מנטה */
+            --primary-dark: #00997b;
+            --secondary: #a29bfe; /* סגול לילך */
+            --accent: #fd79a8;    /* ורוד מסטיק */
+            --bg-color: #f0ffff;  /* תכלת-לבן פנינה */
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --correct: #55efc4;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--bg-color);
+            /* גרדיאנט שמח ורענן */
+            background-image: linear-gradient(120deg, #81ecec 0%, #a29bfe 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            direction: rtl;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(108, 92, 231, 0.2);
+            padding: 35px;
+            text-align: center;
+            border-top: 10px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            min-height: 85vh;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Varela Round', sans-serif;
+            color: var(--primary-dark);
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #ffeaa7;
+        }
+
+        h2 {
+            color: #636e72;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* תמונת פתיחה */
+        .cover-image {
+            max-width: 100%;
+            max-height: 40vh; 
+            width: auto;
+            height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            object-fit: contain;
+            border-radius: 20px;
+            border: 4px solid var(--secondary);
+        }
+
+        /* סרגל התקדמות */
+        .progress-bar {
+            width: 100%;
+            height: 18px;
+            background-color: #dfe6e9;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            /* גרדיאנט קשת אחר */
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* תיבת המשפט */
+        .story-box {
+            background-color: #f8faff;
+            border: 3px dashed var(--secondary);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin-bottom: 25px;
+            font-size: 2.2rem; 
+            line-height: 1.6;
+            text-align: center;
+            position: relative;
+            color: #2d3436;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary); /* סגול */
+            margin-bottom: 20px;
+            background: #fff;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid #ecf0f1;
+        }
+
+        /* מילה מודגשת */
+        .highlight {
+            color: var(--accent);
+            font-weight: 900;
+            background-color: rgba(253, 121, 168, 0.15);
+            border-radius: 8px;
+            padding: 0 8px;
+            display: inline-block;
+            transform: rotate(2deg); /* הטיה הפוכה לכיף */
+        }
+
+        /* רשת התשובות */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #b2bec3;
+            border-radius: 20px;
+            padding: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-color);
+            font-family: 'Rubik', sans-serif;
+            box-shadow: 0 5px 0 #dfe6e9;
+            position: relative;
+            top: 0;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            top: -3px;
+            box-shadow: 0 8px 0 #55efc4;
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 0 var(--primary-dark);
+            top: 4px;
+        }
+
+        /* כפתורי ניווט */
+        .next-btn-container {
+            margin-top: auto;
+            padding-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 15px 60px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Varela Round', sans-serif;
+            box-shadow: 0 6px 0 #e84393;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #e84393;
+            background-color: #ff8ab6;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #e84393;
+        }
+        
+        #prev-btn {
+            background-color: #a4b0be;
+            color: white;
+            box-shadow: 0 6px 0 #747d8c;
+        }
+        
+        #prev-btn:hover {
+            background-color: #ced6e0;
+            color: #2f3542;
+        }
+
+        input[type="text"] {
+            font-size: 1.5rem;
+            padding: 15px 25px;
+            border: 3px solid var(--secondary);
+            border-radius: 50px;
+            width: 70%;
+            text-align: center;
+            margin: 25px 0;
+            font-family: 'Rubik', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            background-color: #fff0f0;
+        }
+
+        .hidden { display: none !important; }
+        
+        /* מסך סיום */
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            background: #fff;
+            border: 10px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 30px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .container { padding: 20px; min-height: 95vh; }
+            h1 { font-size: 2.5rem; }
+            .story-box { font-size: 1.6rem; padding: 20px; }
+            .option-btn { font-size: 1.5rem; padding: 12px; }
+            .btn { width: 100%; margin-bottom: 10px; }
+            .next-btn-container { flex-direction: column-reverse; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- מסך פתיחה -->
+        <div id="start-screen">
+            <!-- תמונה גנרית של מילים/ספרים אם 1.jpg לא נמצא -->
+            <img src="1.jpg" 
+                 onerror="this.src='https://img.icons8.com/clouds/500/000000/book-shelf.png'" 
+                 alt="מילים שמחות" class="cover-image">
+            
+            <h1>מַמְלֶכֶת הַמִּילִים הַנִּרְדָּפוֹת</h1>
+            <h2>מִשְׂחָק לְהַעֲשָׁרַת אוֹצַר מִלִּים</h2>
+            
+            <p style="font-size: 1.5rem; color: #666; margin: 20px 0;">
+                קִרְאוּ אֶת הַמִּשְׁפָּט, מִצְאוּ אֶת הַמִּלָּה הַמּוּדְגֶּשֶׁת<br>
+                וּבַחֲרוּ אֶת הַמִּלָּה <strong>הַדּוֹמָה</strong> לָהּ בְּמַשְׁמָעוּת!
+            </p>
+
+            <input type="text" id="studentName" placeholder="הַקְלִידוּ שֵׁם תַּלְמִיד/ה" autocomplete="off">
+            <br>
+            <button class="btn" onclick="startGame()">כְּנִיסָה לַמַּמְלָכָה 🏰</button>
+        </div>
+
+        <!-- מסך המשחק -->
+        <div id="game-screen" class="hidden">
+            <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            
+            <div id="story-area" class="story-box"></div>
+
+            <div class="question-text" id="question-text"></div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="next-btn-container">
+                <button id="prev-btn" class="btn" onclick="prevQuestion()">➜ חֲזָרָה</button>
+                <button id="next-btn" class="btn" onclick="nextQuestion()">הַבָּא ⬅</button>
+            </div>
+        </div>
+
+        <!-- מסך סיום -->
+        <div id="end-screen" class="hidden">
+            <img src="https://img.icons8.com/emoji/96/000000/party-popper.png" alt="מסיבה" style="width: 100px; margin-bottom: 10px;">
+            <h1 style="color: var(--primary);">אֵיזֶה יֹפִי!</h1>
+            <p style="font-size: 1.8rem; color: #555;">סִיַּמְתֶּם אֶת הַמִּשְׂחָק בְּהַצְלָחָה!</p>
+            
+            <div class="score-circle">
+                <span id="final-score">0</span>
+            </div>
+
+            <div id="sending-msg" style="color: #636e72; margin-top:20px; font-weight:bold; font-size: 1.3rem;">
+                ⏳ מְעַבֵּד נְתוּנִים וְשׁוֹלֵחַ דּוּ"חַ...
+            </div>
+            
+            <button class="btn" style="background-color: #b2bec3; margin-top: 30px; box-shadow:none;" onclick="location.reload()">מִשְׂחָק חָדָשׁ</button>
+        </div>
+    </div>
+
+    <script>
+        // מאגר המשפטים והמילים הנרדפות
+        const questions = [
+            {
+                story: "הַשּׁוֹעֵר זָרַק אֶת הַכַּדּוּר רָחוֹק מֵהַשַּׁעַר.",
+                word: "זָרַק",
+                options: ["תָּפַס", "הִשְׁלִיךְ", "בָּעַט", "עָצַר"],
+                correct: "הִשְׁלִיךְ"
+            },
+            {
+                story: "הַתַּלְמִיד הִקְשִׁיב בְּרִכּוּז לַסִּפּוּר שֶׁל הַמּוֹרָה.",
+                word: "הִקְשִׁיב",
+                options: ["דִּבֵּר", "הֶאֱזִין", "הִפְרִיעַ", "יָשַׁן"],
+                correct: "הֶאֱזִין"
+            },
+            {
+                story: "הַכֶּלֶב נָבַח וּמְאוֹד הִכְעִיס אֶת הַשְּׁכֵנִים.",
+                word: "הִכְעִיס",
+                options: ["הִרְגִּיז", "שִׂמֵּחַ", "הִרְגִיעַ", "אָהַב"],
+                correct: "הִרְגִּיז"
+            },
+            {
+                story: "הַצְּבִי רָץ מַהֵר מְאוֹד בֵּין הָעֵצִים בַּיַּעַר.",
+                word: "רָץ",
+                options: ["אָץ", "יָשַׁב", "עָמַד", "זָחַל"],
+                correct: "אָץ"
+            },
+            {
+                story: "דָּנִי שָׂם אֶת הַסֵּפֶר עַל הַמַּדָּף הַגָּבוֹהַ.",
+                word: "שָׂם",
+                options: ["הִנִּיחַ", "לָקַח", "הִפִּיל", "קָרָא"],
+                correct: "הִנִּיחַ"
+            },
+            {
+                story: "הָאַרְנָב הַקָּטָן הִסְתַּתֵּר בְּתוֹךְ הַשִּׂיחַ בַּגִּנָּה.",
+                word: "הִסְתַּתֵּר",
+                options: ["יָצָא", "הִתְחַבֵּא", "רָקַד", "אָכַל"],
+                correct: "הִתְחַבֵּא"
+            },
+            {
+                story: "הַתִּינוֹק הֶחֱזִיק חָזָק אֶת הַצַּעֲצוּעַ הֶחָדָשׁ שֶׁלּוֹ.",
+                word: "הֶחֱזִיק",
+                options: ["עָזַב", "זָרַק", "אָחַז", "שָׁבַר"],
+                correct: "אָחַז"
+            },
+            {
+                story: "הַתַּלְמִיד סִיֵּם לְהָכִין אֶת כָּל שִׁעוּרֵי הַבַּיִת.",
+                word: "סִיֵּם",
+                options: ["הִתְחִיל", "גָּמַר", "הִפְסִיק", "שָׁכַח"],
+                correct: "גָּמַר"
+            },
+            {
+                story: "הַיֶּלֶד הָאַלִּים הִרְבִּיץ לַחֲבֵרוֹ בַּהַפְסָקָה בֶּחָצֵר.",
+                word: "הִרְבִּיץ",
+                options: ["חִבֵּק", "לִטֵּף", "הִכָּה", "עָזַר"],
+                correct: "הִכָּה"
+            },
+            {
+                story: "הָאִישׁ הָלַךְ לְאַט לְאֹרֶךְ שְׁבִיל הֶעָפָר.",
+                word: "הָלַךְ",
+                options: ["צָעַד", "רָץ", "נָח", "יָשַׁב"],
+                correct: "צָעַד"
+            },
+            {
+                story: "יוֹסִי עָנָה תְּשׁוּבָה נְכוֹנָה לִשְׁאֵלַת הַמּוֹרָה.",
+                word: "עָנָה",
+                options: ["שָׁאַל", "הֵשִׁיב", "שָׁתַק", "צָעַק"],
+                correct: "הֵשִׁיב"
+            },
+            {
+                story: "הַחַיָּל שָׁב הַבַּיְתָה לְחֻפְשָׁה אַחֲרֵי שְׁבוּעַיִים.",
+                word: "שָׁב",
+                options: ["חָזַר", "יָצָא", "נָסַע", "נִשְׁאַר"],
+                correct: "חָזַר"
+            },
+            {
+                story: "הַתֻּכִּי צָרַח בַּכְּלוּב כִּי הוּא רָצָה אֹכֶל.",
+                word: "צָרַח",
+                options: ["לָחַשׁ", "שָׁר", "צָוַח", "שָׁתַק"],
+                correct: "צָוַח"
+            },
+            {
+                story: "הַיֶּלֶד הִרְהֵר בַּפִּתָּרוֹן לַחִידָה הַקָּשָׁה בַּחֶשְׁבּוֹן.",
+                word: "הִרְהֵר",
+                options: ["חָשַׁב", "יָשֵׁן", "דִּבֵּר", "רָץ"],
+                correct: "חָשַׁב"
+            },
+            {
+                story: "הַגֶּשֶׁם הִתְחִיל לָרֶדֶת בְּדִיּוּק כְּשֶׁיָּצָאנוּ הַחוּצָה.",
+                word: "הִתְחִיל",
+                options: ["פָּסַק", "הֵחֵל", "נִגְמַר", "הִמְתִּין"],
+                correct: "הֵחֵל"
+            },
+            {
+                story: "הָאִכָּר עוֹבֵד קָשֶׁה בַּשָּׂדֶה מִבֹּקֶר עַד עֶרֶב.",
+                word: "עוֹבֵד",
+                options: ["עָמֵל", "נָח", "יָשֵׁן", "מְשַׂחֵק"],
+                correct: "עָמֵל"
+            },
+            {
+                story: "הַחָתוּל פּוֹחֵד מֵהַכֶּלֶב הַגָּדוֹל שֶׁל הַשְּׁכֵנִים.",
+                word: "פּוֹחֵד",
+                options: ["אוֹהֵב", "חוֹשֵׁשׁ", "מִתְקָרֵב", "נוֹשֵׁךְ"],
+                correct: "חוֹשֵׁשׁ"
+            },
+            {
+                story: "הָעַכְבָּר בָּרַח מֵהֶחָתוּל שֶׁרָדַף אַחֲרָיו בַּבַּיִת.",
+                word: "בָּרַח",
+                options: ["נִמְלַט", "נִתְפַּס", "עָצַר", "חִכָּה"],
+                correct: "נִמְלַט"
+            },
+            {
+                story: "הַיֶּלֶד סָפַר אֶת הַכֶּסֶף שֶׁיֵּשׁ לוֹ בַּקֻּפָּה.",
+                word: "סָפַר",
+                options: ["בִּזְבֵּז", "מָנָה", "זָרַק", "הֶחְבִּיא"],
+                correct: "מָנָה"
+            },
+            {
+                story: "הַצִּפּוֹר שָׁרה שִׁיר יָפֶה עַל הָעָנָף בַּבֹּקֶר.",
+                word: "שָׁרה",
+                options: ["זִמֵּר", "בָּכָה", "צָעַק", "שָׁתַק"],
+                correct: "זִמֵּר"
+            }
+        ];
+
+        // משתני מערכת
+        let currentQuestionIndex = 0;
+        let studentName = "";
+        let selectedOption = null;
+        let userAnswers = []; 
+
+        function startGame() {
+            const nameInput = document.getElementById("studentName");
+            if (nameInput.value.trim() === "") {
+                alert("נָא לִכְתּוֹב שֵׁם כְּדֵי לְהַתְחִיל");
+                return;
+            }
+            studentName = nameInput.value;
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("game-screen").classList.remove("hidden");
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            const prevBtn = document.getElementById("prev-btn");
+            if (currentQuestionIndex === 0) {
+                prevBtn.style.display = "none";
+            } else {
+                prevBtn.style.display = "block";
+            }
+
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById("progress-fill").style.width = progress + "%";
+
+            selectedOption = null;
+
+            const savedAnswer = userAnswers[currentQuestionIndex];
+            if (savedAnswer) {
+                selectedOption = savedAnswer.selected;
+            }
+
+            let highlightedStory = q.story.replace(q.word, `<span class="highlight">${q.word}</span>`);
+            
+            document.getElementById("story-area").innerHTML = highlightedStory;
+            document.getElementById("question-text").innerText = `מָה הַמִּלָּה הַנִּרְדֶּפֶת לַמִּלָּה "${q.word}"?`;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            
+            let shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                
+                if (selectedOption === opt) {
+                    btn.classList.add("selected");
+                }
+
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(btnElement, text) {
+            const allBtns = document.querySelectorAll(".option-btn");
+            allBtns.forEach(b => b.classList.remove("selected"));
+
+            btnElement.classList.add("selected");
+            selectedOption = text;
+        }
+
+        function nextQuestion() {
+            const q = questions[currentQuestionIndex];
+            const finalSelection = selectedOption || "(לא ענה)";
+            const isCorrect = finalSelection === q.correct;
+
+            userAnswers[currentQuestionIndex] = {
+                fullStory: q.story,
+                word: q.word,
+                selected: finalSelection,
+                correct: q.correct,
+                isCorrect: isCorrect
+            };
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function endGame() {
+            document.getElementById("game-screen").classList.add("hidden");
+            document.getElementById("end-screen").classList.remove("hidden");
+            
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const grade = Math.round((correctCount / questions.length) * 100);
+            
+            document.getElementById("final-score").innerText = grade;
+            
+            sendReport(grade, correctCount);
+        }
+
+        // --- מנגנון השליחה המקורי והתקין (מותאם טקסטואלית למילים נרדפות) ---
+        function sendReport(grade, correctCount) {
+            const date = new Date().toLocaleDateString("he-IL");
+            const percentage = Math.round((correctCount / questions.length) * 100);
+
+            // לוגיקה פדגוגית מותאמת למילים נרדפות
+            let masteryLevel = "";
+            let diagnosis = "";
+            let recommendation = "";
+            let feedbackColor = "red";
+
+            if (grade >= 90) {
+                masteryLevel = "מצוין";
+                diagnosis = "התלמיד מגלה עושר לשוני רב ויכולת גבוהה לקשר בין מילים נרדפות במשמעותן.";
+                recommendation = "מומלץ לחשוף את התלמיד לטקסטים ספרותיים במשלב לשוני גבוה כדי להמשיך ולהעשיר את שפתו.";
+                feedbackColor = "green";
+            } else if (grade >= 70) {
+                masteryLevel = "טוב";
+                diagnosis = "התלמיד מזהה את רוב המילים הנרדפות, אך לעיתים מתקשה במילים שאינן בשימוש יומיומי.";
+                recommendation = "כדאי לתרגל החלפת מילים במשפטים יומיומיים במילים 'גבוהות' יותר (למשל: במקום 'אמר' - 'הגיד').";
+                feedbackColor = "orange";
+            } else {
+                masteryLevel = "נדרש חיזוק";
+                diagnosis = "ניכר קושי בזיהוי הקשר הסמנטי בין מילים נרדפות, ייתכן בשל אוצר מילים מצומצם.";
+                recommendation = "מומלץ לשחק משחקי זיכרון של זוגות מילים נרדפות ולקרוא סיפורים קצרים יחד תוך ביאור מילים קשות.";
+                feedbackColor = "red";
+            }
+
+            // יצירת רשימת טעויות למיקוד
+            const wrongAnswers = userAnswers.filter(a => a && !a.isCorrect);
+            const wrongWordsList = wrongAnswers.map(a => a.word).join(", ");
+            
+            let focusArea = "";
+            if (wrongAnswers.length > 0) {
+                let sentencesList = "<ul style='margin-top:10px; padding-right:20px; list-style-type:circle;'>";
+                wrongAnswers.forEach(item => {
+                    sentencesList += `<li style='margin-bottom:8px;'>
+                        <strong>בסיפור:</strong> "${item.fullStory}"<br>
+                        המילה: <strong>${item.word}</strong> (בחר: <span style='color:red'>${item.selected}</span> | נכון: <span style='color:green'>${item.correct}</span>)
+                    </li>`;
+                });
+                sentencesList += "</ul>";
+
+                focusArea = `<div style="margin-top:15px; border-top:1px dashed #ccc; padding-top:10px;"><strong>מילים לחיזוק (טעויות):</strong><br><span style="color:#d35400;">${wrongWordsList}</span>.</div>`;
+                focusArea += `<div style="margin-top:15px;"><strong>פירוט המשפטים בהם חלה הטעות:</strong>${sentencesList}</div>`;
+            } else {
+                focusArea = `<div style="margin-top:10px;"><strong>מילים לחיזוק:</strong> אין. ביצוע מושלם.</div>`;
+            }
+
+            // בניית ה-HTML של הדו"ח (בדיוק במבנה של הקוד התקין)
+            let reportHTML = `<div dir="rtl" style="font-family: Arial, sans-serif; color:#333; line-height:1.6;">`;
+            
+            reportHTML += `<div style="background-color:#ffeaa7; padding:15px; border-radius:8px 8px 0 0; text-align:center;">`;
+            reportHTML += `<h2 style="margin:0; color:#2d3436;">דוח מיומנות: מילים נרדפות</h2></div>`;
+            
+            reportHTML += `<div style="padding:20px; border:1px solid #ddd; border-top:none; background:#fff; border-radius:0 0 8px 8px;">`;
+            reportHTML += `<div><strong>שם התלמיד:</strong> ${studentName}</div>`;
+            reportHTML += `<div><strong>תאריך הביצוע:</strong> ${date}</div>`;
+            reportHTML += `<div style="margin-top:5px;"><strong>ציון סופי:</strong> <span style="color:${feedbackColor}; font-weight:bold;">${grade}</span> (${percentage}% הצלחה - ${correctCount} מתוך ${questions.length} תשובות נכונות)</div>`;
+            
+            reportHTML += `<hr style="margin:20px 0; border:0; border-top:1px solid #eee;">`;
+            
+            reportHTML += `<h3 style="color:#2d3436; margin-bottom:10px;">📊 ניתוח פדגוגי ומסקנות:</h3>`;
+            reportHTML += `<div><strong>רמת שליטה:</strong> ${masteryLevel}</div>`;
+            reportHTML += `<div style="margin-top:5px;"><strong>אבחון:</strong> ${diagnosis}</div>`;
+            reportHTML += `<div style="margin-top:5px;"><strong>המלצה להמשך עבודה:</strong> ${recommendation}</div>`;
+            reportHTML += focusArea;
+            
+            reportHTML += `</div></div>`;
+
+            const params = {
+                subject: `מילים נרדפות - דוח מיומנות - ${studentName}`,
+                student_name: studentName,
+                score: grade,
+                report_details: reportHTML
+            };
+
+            emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
+                .then(() => {
+                    document.getElementById("sending-msg").innerText = "הדוח נשלח בהצלחה למורה ✅";
+                    document.getElementById("sending-msg").style.color = "green";
+                })
+                .catch((err) => {
+                    console.error(err);
+                    document.getElementById("sending-msg").innerText = "שגיאה בשליחת הדוח ❌";
+                });
+        }
+    </script>
+</body>
+</html>
